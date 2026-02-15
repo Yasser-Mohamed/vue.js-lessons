@@ -1,19 +1,35 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router';
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
+// استيراد القوالب
+import DefaultLayout from './layouts/DefaultLayout.vue'
+import BlankLayout from './layouts/BlankLayout.vue'
+
+const route = useRoute()
+
+// خريطة القوالب (Map)
+const layouts = {
+  DefaultLayout,
+  BlankLayout
+}
+
+// حساب القالب الحالي
+const currentLayout = computed(() => {
+  // 1. شوف الراوت عايز layout اسمه إيه (من الـ meta)
+  const layoutName = route.meta.layout as string;
+  
+  // 2. لو موجود في الخريطة هاته، لو مش موجود هات الـ Default
+  // @ts-ignore (عشان Typescript ميعترضش لو الاسم مش موجود)
+  return layouts[layoutName] || DefaultLayout
+})
 </script>
 
 <template>
   <div>
-    <!-- navbar -->
-    <nav>
-      <h1>My Vue App</h1>
-      <ul>
-        <li><router-link to="/">Home</router-link></li>
-        <li><router-link to="/about">About</router-link></li>
-      </ul>
-    </nav>
+    <component :is="currentLayout">
     <RouterView />
+  </component>
   </div>
 </template>
 

@@ -23,7 +23,14 @@ const router = createRouter({
       path: '/user/:id', // النقطتين دول معناهم إن ده متغير
       name: 'user-details',
       component: () => import('../views/user/UserDetail.vue') // Lazy Loading (احترافية)
-    }
+    },
+    {
+      path: '/login', // صفحة جديدة للتجربة
+      name: 'login',
+      component: () => import('../views/LoginView.vue'),
+      // هنا السر! 🔑
+      meta: { layout: 'BlankLayout' }
+    },
   ]
 })
 
